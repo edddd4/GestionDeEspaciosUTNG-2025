@@ -1,0 +1,26 @@
+:root{
+  --teal: #0f8b8b;
+  --dark-teal: #0b5f61;
+}
+
+.grupo-page{
+  background: linear-gradient(180deg, var(--teal), var(--dark-teal));
+  padding: 1.5rem;
+}
+
+.grupo-page .card{
+  background-color: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.form-control.bg-secondary{
+  background-color: rgba(255,255,255,0.06) !important;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn-success{ background-color: #6cc3b9; border-color: rgba(255,255,255,0.12); color:#064; }
+.btn-warning{ background-color: #ff6f2f; border-color: #ff6f2f; color: #fff; }
+
+.table thead.table-dark th{ background-color: rgba(0,0,0,0.5); }
+.table td, .table th{ color: #272727; }

@@ -1,0 +1,84 @@
+<div class="container-fluid bg-dark text-white py-4">
+  <h1 class="text-center mb-4">Pantalla Principal</h1>
+  
+  <div class="row mb-4">
+    <div class="col">
+      <div class="d-flex gap-3">
+        <!-- Filtros -->
+        <div class="input-group">
+          <span class="input-group-text">Espacio</span>
+          <select class="form-select" [(ngModel)]="espacioSeleccionado">
+            <option value="">Selecciona</option>
+            <!-- Aquí irán las opciones de espacios -->
+          </select>
+        </div>
+
+        <div class="input-group">
+          <span class="input-group-text">Aula</span>
+          <select class="form-select" [(ngModel)]="aulaSeleccionada">
+            <option value="">Selecciona...</option>
+            <!-- Aquí irán las opciones de aulas -->
+          </select>
+        </div>
+
+        <div class="input-group">
+          <span class="input-group-text">Día</span>
+          <select class="form-select" [(ngModel)]="diaSeleccionado">
+            <option value="Lunes">Lunes</option>
+            <option value="Martes">Martes</option>
+            <option value="Miércoles">Miércoles</option>
+            <option value="Jueves">Jueves</option>
+            <option value="Viernes">Viernes</option>
+          </select>
+        </div>
+
+        <button class="btn btn-primary" (click)="mostrar()">Mostrar</button>
+        <button class="btn btn-success" [routerLink]="['/altaEspacio']">Dar de alta un espacio</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabla de horarios -->
+  <div class="row">
+    <div class="col-9">
+      <div class="table-responsive bg-white text-dark">
+        <table class="table table-bordered">
+          <thead class="table-dark">
+            <tr>
+              <th>Hora</th>
+              <th>Grupo</th>
+              <th>Docente</th>
+              <th>Motivo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Aquí irán las filas de reservaciones -->
+            <tr *ngFor="let _ of [].constructor(8)">
+              <td></td>
+              <td></td>
+              <td></td>
+              <td></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Panel de herramientas -->
+    <div class="col-3">
+      <div class="card bg-dark border-light">
+        <div class="card-header border-light">
+          <h5 class="card-title mb-0">Herramientas</h5>
+        </div>
+        <div class="card-body d-grid gap-3">
+          <button class="btn btn-info w-100" [routerLink]="['/asignarReserva']">Reservar un Espacio</button>
+          <button class="btn btn-warning w-100" [routerLink]="['/modificarReserva']">Modificar Reservación</button>
+          <button class="btn btn-secondary w-100" routerLink="/historial">Ver Historial</button>
+        </div>
+      </div>
+      <div class="mt-4">
+        <button class="btn btn-danger w-100" (click)="salir()">Salir</button>
+      </div>
+    </div>
+  </div>
+</div>

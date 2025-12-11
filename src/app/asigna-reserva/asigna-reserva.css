@@ -1,0 +1,33 @@
+:root{
+  --teal: #0f8b8b;
+  --dark-teal: #0b5f61;
+}
+
+.alta-espacios-page{
+  background: linear-gradient(180deg, var(--teal), var(--dark-teal));
+  padding: 2rem;
+  border-radius: 4px;
+}
+
+.alta-espacios-page .card{
+  background-color: rgba(0,0,0,0.15);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.form-control.bg-secondary, .form-select.bg-secondary{
+  background-color: rgba(0,0,0,0.35) !important;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn-warning{
+  background-color: #ff6f2f;
+  border-color: #ff6f2f;
+}
+
+.btn-success[disabled]{
+  opacity: 0.6;
+}
+
+@media (max-width: 767px){
+  .alta-espacios-page h2{font-size:1.25rem}
+}

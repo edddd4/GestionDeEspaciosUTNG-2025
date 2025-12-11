@@ -1,0 +1,47 @@
+/* You can add global styles to this file, and also import other style files */
+@import 'bootstrap/dist/css/bootstrap.min.css';
+
+/* Estilos globales */
+body {
+	margin: 0;
+	padding: 0;
+	background-color: #343a40;
+	color: white;
+}
+
+/* Ajustes para la tabla */
+.table {
+	margin-bottom: 0;
+}
+
+.table td, .table th {
+	vertical-align: middle;
+}
+
+/* Ajustes para los botones */
+.btn {
+	font-weight: 500;
+}
+
+/* Ajustes para los input groups */
+.input-group-text {
+	background-color: #212529;
+	color: white;
+	border-color: #6c757d;
+}
+
+.form-select {
+	background-color: #212529;
+	color: white;
+	border-color: #6c757d;
+}
+
+.form-select option {
+	background-color: #212529;
+	color: white;
+}
+
+/* Ajustes para las cards */
+.card {
+	background-color: #212529;
+}

@@ -1,0 +1,68 @@
+<div class="container py-4 grupo-page">
+	<h2 class="text-center text-white mb-4">Agregar Grupo</h2>
+
+	<div class="row gx-4">
+		<div class="col-md-8">
+			<div class="card p-3 bg-dark text-white mb-3 border-0">
+				<small class="text-muted">Inserta todos los datos</small>
+
+				<div class="row mt-3">
+					<div class="col-md-5">
+						<div class="mb-3 row align-items-center">
+							<label class="col-4 col-form-label text-white">ID GRUPO</label>
+							<div class="col-8">
+								<input class="form-control form-control-sm bg-secondary text-white" [(ngModel)]="idGrupo" name="idGrupo" />
+							</div>
+						</div>
+
+						<div class="mb-3 row align-items-center">
+							<label class="col-4 col-form-label text-white">CARRERA</label>
+							<div class="col-8">
+								<input class="form-control form-control-sm bg-secondary text-white" [(ngModel)]="carrera" name="carrera" />
+							</div>
+						</div>
+					</div>
+
+					<div class="col-md-7 d-flex align-items-start">
+						<div class="ms-auto">
+							<button class="btn btn-success btn-sm" (click)="agregar()">Agregar Grupo</button>
+						</div>
+					</div>
+				</div>
+
+				<h6 class="mt-3">Lista de los grupos actuales</h6>
+				<div class="table-responsive mt-2">
+					<table class="table table-sm table-bordered bg-light text-dark">
+						<thead class="table-dark">
+							<tr>
+								<th>ID</th>
+								<th>Carrera</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr *ngFor="let g of grupos">
+								<td>{{g.id}}</td>
+								<td>{{g.carrera}}</td>
+							</tr>
+							<tr *ngIf="grupos.length === 0">
+								<td colspan="2" class="text-center text-muted">No hay grupos</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+
+		<div class="col-md-4">
+			<div class="card p-3 bg-dark text-white border-0">
+				<h5 class="card-title">Opciones</h5>
+				<div class="d-grid gap-2 mt-3">
+					<button class="btn btn-outline-secondary" (click)="actualizar()">Actualizar Grupo</button>
+					<button class="btn btn-outline-danger" (click)="eliminar()">Eliminar Grupo</button>
+					<button class="btn btn-outline-info" (click)="limpiar()">Limpiar Entradas</button>
+					<button class="btn btn-warning text-white" (click)="salir()">Salir</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

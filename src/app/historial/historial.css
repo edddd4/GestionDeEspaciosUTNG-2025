@@ -1,0 +1,43 @@
+:root {
+	--teal: #0f8b8b;
+	--dark-teal: #0b5f61;
+}
+
+.historial-page {
+	background: linear-gradient(180deg, var(--teal), var(--dark-teal));
+	padding: 1.5rem;
+}
+
+.historial-table .table-responsive {
+	max-height: 60vh;
+	overflow: auto;
+}
+
+.historial-table table.table {
+	background-color: rgba(0,0,0,0.25);
+}
+
+.form-control.bg-secondary {
+	background-color: rgba(255,255,255,0.06) !important;
+	color: #fff;
+	border: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn-secondary {
+	background-color: #6c757d;
+	border-color: #6c757d;
+}
+
+.btn-danger { 
+	background-color: #d9534f; 
+	border-color: #d9534f; 
+}
+
+.btn-light { 
+	background-color: #f8f9fa; 
+	color: #000; 
+}
+
+.table thead.table-dark th { 
+	background-color: rgba(0,0,0,0.6); 
+}

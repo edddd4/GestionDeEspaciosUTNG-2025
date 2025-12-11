@@ -1,0 +1,143 @@
+<section class="login-container">
+    <div class="login-card">
+        <h2 style="color: #7b7b7b;">Iniciar sesión</h2>
+        
+        <!-- Mensaje de error -->
+        <div *ngIf="mensaje" [ngClass]="{'error-message': !mensajeExito, 'success-message': mensajeExito}" class="alert">
+            {{ mensaje }}
+        </div>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onLogin()" class="login-form" aria-label="inicio de sesión">
+            <label for="email" style="color: #000000;">Email</label>
+            <input 
+                id="email" 
+                formControlName="email"
+                type="email" 
+                placeholder="usuario@ejemplo.com" 
+                required 
+                [disabled]="cargando"
+            />
+            <small *ngIf="loginForm.get('email')?.errors?.['required']" class="error">Email requerido</small>
+            <small *ngIf="loginForm.get('email')?.errors?.['email']" class="error">Email inválido</small>
+
+            <label for="password" style="color: #000000;">Contraseña</label>
+            <input 
+                id="password" 
+                formControlName="contraseña"
+                type="password" 
+                placeholder="********" 
+                required
+                [disabled]="cargando"
+            />
+            <small *ngIf="loginForm.get('contraseña')?.errors?.['required']" class="error">Contraseña requerida</small>
+
+            <div class="buttons">
+                <button 
+                    type="submit" 
+                    class="btn primary"
+                    [disabled]="loginForm.invalid || cargando"
+                >
+                    {{ cargando ? 'Cargando...' : 'Entrar' }}
+                </button>
+
+                <a [routerLink]="['/registro']" class="btn secondary" role="button">Registrarse</a>
+            </div>
+        </form>
+    </div>
+</section>
+
+<style>
+    .login-container {
+        min-height: 60vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+    }
+    .login-card {
+        width: 100%;
+        max-width: 360px;
+        padding: 1.5rem;
+        border-radius: 8px;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+        background: #fff;
+    }
+    .login-card h2 {
+        margin: 0 0 1rem 0;
+        font-size: 1.25rem;
+        text-align: center;
+    }
+    .alert {
+        padding: 0.75rem;
+        border-radius: 6px;
+        margin-bottom: 1rem;
+        font-size: 0.9rem;
+    }
+    .error-message {
+        background-color: #fee;
+        color: #c33;
+        border: 1px solid #fcc;
+    }
+    .success-message {
+        background-color: #efe;
+        color: #3c3;
+        border: 1px solid #cfc;
+    }
+    .login-form label {
+        display: block;
+        margin: 0.5rem 0 0.25rem;
+        font-size: 0.9rem;
+    }
+    .login-form input {
+        width: 100%;
+        padding: 0.5rem 0.75rem;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        box-sizing: border-box;
+        font-size: 1rem;
+        margin-bottom: 0.25rem;
+    }
+    .login-form input:disabled {
+        background-color: #f5f5f5;
+        cursor: not-allowed;
+    }
+    .login-form small.error {
+        display: block;
+        color: #c33;
+        font-size: 0.8rem;
+        margin-bottom: 0.5rem;
+    }
+    .buttons {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        justify-content: space-between;
+    }
+    .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.6rem 0.9rem;
+        border-radius: 6px;
+        text-decoration: none;
+        cursor: pointer;
+        font-size: 0.95rem;
+        border: none;
+    }
+    .btn.primary {
+        background: #747474;
+        color: #fff;    
+        flex: 1;
+    }
+    .btn.primary:disabled {
+        background: #aaa;
+        cursor: not-allowed;
+    }
+    .btn.secondary {
+        background: #696969;
+        color: #ffffff;
+        border: 1px solid #546f94;
+        flex: 1;
+        text-align: center;
+    }
+</style>

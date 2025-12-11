@@ -1,0 +1,101 @@
+
+<div class="container alta-espacios-page py-4">
+	<h2 class="text-center text-white mb-4">Alta Espacios</h2>
+
+	<div class="row gx-4 mb-4">
+		<div class="col-md-8">
+			<div class="card p-4 bg-dark text-white border-0">
+				<h6 class="text-center text-muted">Llena los siguientes datos:</h6>
+
+				<form class="row g-3 mt-2">
+					<!-- Mensaje de estado -->
+					<div *ngIf="mensaje" class="mb-2">
+						<div class="alert alert-info" role="alert">{{ mensaje }}</div>
+					</div>
+					<div class="col-12 row align-items-center">
+						<label class="col-sm-3 col-form-label text-white">ID Espacio:</label>
+						<div class="col-sm-6">
+							<input class="form-control form-control-sm bg-secondary text-white" [(ngModel)]="id" name="idEspacio" [disabled]="cargando" />
+						</div>
+						<div class="col-sm-2 d-flex justify-content-end">
+							<button type="button" class="btn btn-outline-light" (click)="limpiar()">Limpiar</button>
+						</div>
+					</div>
+
+					<div class="col-12 row align-items-center">
+						<label class="col-sm-3 col-form-label text-white">Nombre del espacio:</label>
+						<div class="col-sm-6">
+							<input class="form-control form-control-sm bg-secondary text-white" [(ngModel)]="nombreAula" name="nombreEspacio" [disabled]="cargando" />
+						</div>
+						<div class="col-sm-3"></div>
+					</div>
+
+					<div class="col-12 row align-items-center">
+						<label class="col-sm-3 col-form-label text-white">Tipo de espacio:</label>
+						<div class="col-sm-6">
+							<select class="form-select form-select-sm bg-secondary text-white" [(ngModel)]="tipoAula" name="tipo" [disabled]="cargando">
+								<option value="">Seleccionar:</option>
+								<option>Aula</option>
+								<option>Laboratorio</option>
+								<option>Sala</option>
+							</select>
+						</div>
+						<div class="col-sm-3 d-flex justify-content-center">
+							<button class="btn btn-success" (click)="guardar()" [disabled]="cargando">Guardar</button>
+						</div>
+					</div>
+
+					<div class="col-12 row align-items-center">
+						<label class="col-sm-3 col-form-label text-white">Capacidad:</label>
+						<div class="col-sm-6">
+							<input type="number" class="form-control form-control-sm bg-secondary text-white" [(ngModel)]="capacidad" name="capacidad" [disabled]="cargando" />
+						</div>
+						<div class="col-sm-3"></div>
+					</div>
+				</form>
+			</div>
+		</div>
+
+		<div class="col-md-4">
+			<div class="card p-3 bg-dark text-white border-0">
+				<h5 class="text-white">Opciones</h5>
+				<div class="d-grid gap-2 mt-3">
+					<button class="btn btn-outline-secondary" (click)="guardar()" [disabled]="cargando">Crear</button>
+					<button class="btn btn-outline-info" (click)="actualizar()" [disabled]="cargando">Actualizar</button>
+					<button class="btn btn-outline-primary" (click)="buscar()" [disabled]="cargando">Buscar</button>
+					<button class="btn btn-outline-danger" (click)="eliminar()" [disabled]="cargando">Eliminar</button>
+					<button class="btn btn-warning text-white" (click)="salir()">Salir</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-12">
+			<h6 class="text-white mb-2">Lista de Espacios Actuales</h6>
+			<div class="table-responsive">
+				<table class="table table-sm table-bordered bg-light text-dark">
+					<thead class="table-dark">
+						<tr>
+							<th>ID Espacio</th>
+							<th>Nombre</th>
+							<th>Tipo</th>
+							<th>Capacidad</th>
+						</tr>
+					</thead>
+                    <tbody>
+                        <tr *ngFor="let s of espacios; let i = index" (click)="selectSpace(s, i)" style="cursor:pointer; color: black;">
+                            <td style="color: black;">{{s.id}}</td>
+                            <td style="color: black;">{{s.nombreAula}}</td>
+							<td style="color: black;">{{s.tipoAula}}</td>
+                            <td style="color: black;">{{s.capacidad}}</td>
+                        </tr>
+                        <tr *ngIf="espacios.length === 0">
+                            <td colspan="4" class="text-center text-muted" style="color: black;">No hay espacios</td>
+                        </tr>
+                    </tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

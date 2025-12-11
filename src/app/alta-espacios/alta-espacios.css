@@ -1,0 +1,32 @@
+
+:root{
+	--teal: #0f8b8b;
+	--dark-teal: #0b5f61;
+}
+
+.alta-espacios-page{
+	background: linear-gradient(180deg, var(--teal), var(--dark-teal));
+	padding: 1.5rem;
+}
+
+.alta-espacios-page .card{
+	background-color: rgba(0,0,0,0.12);
+	border: 1px solid rgba(255,255,255,0.06);
+}
+
+.form-control.bg-secondary, .form-select.bg-secondary{
+	background-color: rgba(255, 255, 255, 0.06) !important;
+	color: #fff;
+	border: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn-outline-secondary{ background-color: rgb(27, 38, 154); border-color: rgba(255,255,255,0.12); color:#ffffff }
+.btn-outline-info{ background-color: rgb(107, 34, 136); border-color: rgba(255,255,255,0.12); color:#cfe9e6 }
+.btn-outline-primary{ background-color: rgb(118, 118, 118); border-color: rgba(255,255,255,0.12); color:#cfe9e6 }
+.btn-outline-danger{ background-color: rgb(154, 31, 31); border-color: rgba(255,255,255,0.12); color:#ffffff }
+
+.btn-warning{ background-color: #ff6f2f; border-color: #ff6f2f; color:#fff }
+
+.table thead.table-dark th{ background-color: rgba(0,0,0,0.5); }
+.table td, .table th{ color: #e9ecef }
+

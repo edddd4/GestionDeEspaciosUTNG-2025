@@ -1,0 +1,16 @@
+
+.usuario-page .card{
+  background-color: rgba(0,0,0,0.15);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.form-control.bg-secondary, .form-select.bg-secondary{
+  background-color: rgba(255,255,255,0.06) !important;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn-success{ background-color: #6cc3b9; border-color: rgba(255,255,255,0.12); }
+.btn-warning{ background-color: #ff6f2f; border-color: #ff6f2f; color: #fff; }
+
+.card .col-form-label{ font-weight:600 }

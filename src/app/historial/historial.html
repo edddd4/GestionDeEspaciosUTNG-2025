@@ -1,0 +1,70 @@
+<div class="container-fluid historial-page py-4">
+	<h2 class="text-center text-white mb-4">HISTORIAL DE RESERVAS</h2>
+
+	<div class="row mb-3 align-items-center">
+		<div class="col-md-3">
+			<label class="form-label text-white">Filtrar por:</label>
+			<select class="form-select bg-secondary text-white" [(ngModel)]="filtro" name="filtro">
+				<option value="todos">Todos</option>
+				<option value="espacio">Espacio</option>
+				<option value="aula">Aula</option>
+				<option value="usuario">Usuario</option>
+				<option value="fecha">Fecha</option>
+			</select>
+		</div>
+
+	
+
+		<div class="col-md-2 mt-4">
+			<button class="btn btn-secondary w-100" (click)="mostrarSegunFiltro()">Mostrar según filtro</button>
+		</div>
+
+		<div class="col-md-4 text-end mt-4">
+			<button class="btn btn-danger me-2" (click)="eliminarSegunFiltro()">Eliminar según filtro</button>
+			<button class="btn btn-light me-2" (click)="exportar()">Exportar</button>
+			<button class="btn btn-warning text-white" (click)="salir()">Salir</button>
+		</div>
+	</div>
+
+	<div class="row">
+		<div class="col-12">
+			<div class="table-responsive historial-table">
+				<table class="table table-sm table-bordered text-white align-middle">
+					<thead class="table-dark">
+						<tr>
+							<th>Reservado por</th>
+							<th>Espacio</th>
+							<th>Aula</th>
+							<th>Fecha</th>
+							<th>Hora de inicio</th>
+							<th>Hora de finalización</th>
+							<th>Aprobado por</th>
+							<th>Motivo</th>
+							<th>No. de ingresados</th>
+							<th>Grupo</th>
+							<th>Tipo de Reserva</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr *ngFor="let r of reservas">
+							<td>{{r.usuario}}</td>
+							<td>{{r.espacio}}</td>
+							<td>{{r.aula}}</td>
+							<td>{{r.fecha}}</td>
+							<td>{{r.horaInicio}}</td>
+							<td>{{r.horaFin}}</td>
+							<td>{{r.aprobadoPor}}</td>
+							<td>{{r.motivo}}</td>
+							<td>{{r.ingresados}}</td>
+							<td>{{r.grupo}}</td>
+							<td>{{r.tipo}}</td>
+						</tr>
+						<tr *ngIf="!reservas || reservas.length === 0">
+							<td colspan="11" class="text-center text-muted">No hay registros</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+	</div>
+</div>

@@ -1,0 +1,28 @@
+### mostrar todos los espacios
+GET http://localhost:3000/api/espacios/
+
+### Mostrar espacio por id
+GET http://localhost:3000/api/espacios/2
+
+### Crear un nuevo espacio
+POST http://localhost:3000/api/espacios/
+Content-Type: application/json
+
+{
+    "tipoAula": "Laboratorio",
+    "nombreAula": "TI 4",
+    "capacidad": 30
+}
+
+### Actualizar un espacio por id
+PUT http://localhost:3000/api/espacios/2
+Content-Type: application/json
+
+{
+    "tipoAula": "Aula",
+    "nombreAula": "TI5",
+    "capacidad": 33
+}
+
+### Eliminar un espacio por id
+DELETE http://localhost:3000/api/espacios/2

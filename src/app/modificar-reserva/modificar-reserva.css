@@ -1,0 +1,46 @@
+:root{
+  --teal: #0f8b8b;
+  --dark-teal: #0b5f61;
+  --accent: #6cc3b9;
+}
+
+.modificar-reserva-page{
+  background: linear-gradient(180deg, var(--teal), var(--dark-teal));
+  padding: 1.5rem;
+}
+
+
+
+.modificar-reserva-page .card{
+  background-color: rgba(0,0,0,0.18);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.form-control.bg-secondary, .form-select.bg-secondary{
+  background-color: rgba(255,255,255,0.06) !important;
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.btn-outline-success{ color: var(--accent); border-color: rgba(255,255,255,0.2); }
+.btn-outline-info{ color: var(--accent); border-color: rgba(255,255,255,0.2); }
+.btn-outline-danger{ color: #ffb3b3; border-color: rgba(255,255,255,0.2); }
+
+.table thead.table-dark th{
+  background-color: rgba(144, 144, 144, 0.5);
+}
+
+.table td, .table th{
+  color: #040404;
+  background-color: #cfe9e6;
+}
+
+.btn-warning{
+  background-color: #ff6f2f;
+  border-color: #ff6f2f;
+}
+
+.btn-outline-secondary{
+  border-color: rgba(255,255,255,0.12);
+  color: #cfe9e6;
+}
